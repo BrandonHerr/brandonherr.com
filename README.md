@@ -8,7 +8,9 @@ Personal site for [Brandon Herr](https://brandonherr.com). Built with TanStack S
 - [Rsbuild](https://rsbuild.dev) as the bundler
 - React 19
 - MDX posts in `content/posts/*.mdx` via `@rsbuild/plugin-mdx`, `remark-frontmatter`, and `remark-mdx-frontmatter`
-- Tailwind CSS 3
+- Tailwind CSS 4 via `@rsbuild/plugin-tailwindcss`
+- TypeScript 7.1.2
+- pnpm
 - Google Tag Manager (`GTM-KN4NKTPH`)
 
 The app stays on Rsbuild and React 19 so it can adopt Module Federation 2.0 later. Federation packages are intentionally not installed yet, and the router does not set a `basepath`.
@@ -16,12 +18,13 @@ The app stays on Rsbuild and React 19 so it can adopt Module Federation 2.0 late
 ## Requirements
 
 - Node.js 26.15.1 (`26.x` on Vercel). Use `.nvmrc` or `.node-version` to select it locally.
+- pnpm 12.30.1, via Corepack (`corepack enable`) or a matching pnpm install
 
 ## Develop
 
 ```shell
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 The dev server runs at [http://localhost:3000](http://localhost:3000).
@@ -29,13 +32,13 @@ The dev server runs at [http://localhost:3000](http://localhost:3000).
 ## Build
 
 ```shell
-npm run build
-npm run typecheck
+pnpm build
+pnpm typecheck
 ```
 
-`npm run build` prerenders `/`, `/posts`, and every published post into `dist/client`. Preview the static output with `npm run preview`.
+`pnpm build` prerenders `/`, `/posts`, and every published post into `dist/client`. Preview the static output with `pnpm preview`.
 
-Do not run `tsr generate` by hand. The Rsbuild plugin writes `src/routeTree.gen.ts` during `dev` and `build`. Use `npm run generate-routes` if you need to regenerate routes.
+Do not run `tsr generate` by hand. The Rsbuild plugin writes `src/routeTree.gen.ts` during `dev` and `build`. Use `pnpm generate-routes` if you need to regenerate routes.
 
 ## Writing posts
 
@@ -56,7 +59,7 @@ Posts with `draft: true` are omitted from production listings, routes, and prere
 
 ## Deploy
 
-Vercel serves the static files in `dist/client`. `vercel.json` sets the framework preset to Other, enables clean URLs, and caches `/assets/*` immutably.
+Vercel serves the static files in `dist/client`. `vercel.json` installs with `pnpm install`, builds with `pnpm build`, sets the framework preset to Other, enables clean URLs, and caches `/assets/*` immutably.
 
 In the Vercel project settings, use Node.js 26.x and Framework Preset **Other**.
 

@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @layer base {
   html {
@@ -9,5 +7,14 @@
 
   a {
     @apply underline-offset-2;
+  }
+
+  /* Keep Tailwind v3's default gray-200 border so quote rules stay visible. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
   }
 }
