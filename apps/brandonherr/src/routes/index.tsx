@@ -38,7 +38,7 @@ function Home() {
         alienate, never be tortured by, never fear or distrust, and never dream
         of regretting. Learning is the only thing for you. Look what a lot of
         things there are to learn.”
-        <span className="mt-2 block text-base not-italic font-medium">
+        <span className="mt-2 block text-base font-medium not-italic">
           ― T.H. White, The Once and Future King
         </span>
       </blockquote>

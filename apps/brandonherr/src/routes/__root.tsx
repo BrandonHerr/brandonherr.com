@@ -51,7 +51,11 @@ function RootDocument({ children }: { children: ReactNode }) {
             {site.name}
           </Link>
           <nav className="flex gap-4 text-sm">
-            <Link to="/" activeOptions={{ exact: true }} className="hover:underline">
+            <Link
+              to="/"
+              activeOptions={{ exact: true }}
+              className="hover:underline"
+            >
               Home
             </Link>
             <Link to="/posts" className="hover:underline">

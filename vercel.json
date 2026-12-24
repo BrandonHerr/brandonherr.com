@@ -2,8 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "pnpm install",
-  "buildCommand": "pnpm build",
-  "outputDirectory": "dist/client",
+  "buildCommand": "pnpm nx build brandonherr",
+  "outputDirectory": "apps/brandonherr/dist/client",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [

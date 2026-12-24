@@ -13,7 +13,7 @@ export type PostFrontmatter = {
 
 type MdxModule = {
   default: ComponentType<{
-    components?: Record<string, ComponentType<any>>
+    components?: Record<string, ComponentType<Record<string, unknown>>>
   }>
   frontmatter?: Partial<PostFrontmatter>
 }
@@ -29,7 +29,10 @@ const modules = import.meta.glob<MdxModule>('/content/posts/*.{md,mdx}', {
 })
 
 function slugFromPath(path: string) {
-  return path.split('/').pop()!.replace(/\.mdx?$/, '')
+  return path
+    .split('/')
+    .pop()!
+    .replace(/\.mdx?$/, '')
 }
 
 function normalizeFrontmatter(

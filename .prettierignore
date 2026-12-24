@@ -1,0 +1,7 @@
+node_modules
+dist
+apps/*/dist
+.nx
+.tanstack
+pnpm-lock.yaml
+apps/brandonherr/src/routeTree.gen.ts

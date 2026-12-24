@@ -1,6 +1,9 @@
-import type { ComponentPropsWithoutRef } from 'react'
+import type { ComponentPropsWithoutRef, ComponentType } from 'react'
 
-export const mdxComponents = {
+export const mdxComponents: Record<
+  string,
+  ComponentType<Record<string, unknown>>
+> = {
   h2: (props: ComponentPropsWithoutRef<'h2'>) => (
     <h2
       className="mt-10 scroll-m-20 text-2xl font-semibold tracking-tight"
