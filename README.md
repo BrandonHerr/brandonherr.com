@@ -1,49 +1,66 @@
-<p align="center">
-  <a href="https://www.gatsbyjs.com/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts">
-    <img alt="Gatsby" src="https://www.gatsbyjs.com/Gatsby-Monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby Minimal TypeScript Starter
-</h1>
+# brandonherr.com
 
-## 🚀 Quick start
+Personal site for [Brandon Herr](https://brandonherr.com). Built with TanStack Start, Rsbuild, React 19, and Tailwind CSS. Pages are prerendered to static HTML and deployed from `dist/client`.
 
-1.  **Create a Gatsby site.**
+## Stack
 
-    Use the Gatsby CLI to create a new site, specifying the minimal TypeScript starter.
+- [TanStack Start](https://tanstack.com/start) (`@tanstack/react-start`) with file-based routes
+- [Rsbuild](https://rsbuild.dev) as the bundler
+- React 19
+- MDX posts in `content/posts/*.mdx` via `@rsbuild/plugin-mdx`, `remark-frontmatter`, and `remark-mdx-frontmatter`
+- Tailwind CSS 3
+- Google Tag Manager (`GTM-KN4NKTPH`)
 
-    ```shell
-    # create a new Gatsby site using the minimal TypeScript starter
-    npm init gatsby -- -ts
-    ```
+The app stays on Rsbuild and React 19 so it can adopt Module Federation 2.0 later. Federation packages are intentionally not installed yet, and the router does not set a `basepath`.
 
-2.  **Start developing.**
+## Requirements
 
-    Navigate into your new site’s directory and start it up.
+- Node.js 24.x
 
-    ```shell
-    cd my-gatsby-site/
-    npm run develop
-    ```
+## Develop
 
-3.  **Open the code and start customizing!**
+```shell
+npm install
+npm run dev
+```
 
-    Your site is now running at http://localhost:8000!
+The dev server runs at [http://localhost:3000](http://localhost:3000).
 
-    Edit `src/pages/index.tsx` to see your site update in real-time!
+## Build
 
-4.  **Learn more**
+```shell
+npm run build
+npm run typecheck
+```
 
-    - [Documentation](https://www.gatsbyjs.com/docs/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-    - [Tutorials](https://www.gatsbyjs.com/docs/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-    - [Guides](https://www.gatsbyjs.com/docs/how-to/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-    - [API Reference](https://www.gatsbyjs.com/docs/api-reference/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-    - [Plugin Library](https://www.gatsbyjs.com/plugins?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-    - [Cheat Sheet](https://www.gatsbyjs.com/docs/cheat-sheet/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
+`npm run build` prerenders `/`, `/posts`, and every published post into `dist/client`. Preview the static output with `npm run preview`.
 
-## 🚀 Quick start (Netlify)
+Do not run `tsr generate` by hand. The Rsbuild plugin writes `src/routeTree.gen.ts` during `dev` and `build`. Use `npm run generate-routes` if you need to regenerate routes.
 
-Deploy this starter with one click on [Netlify](https://app.netlify.com/signup):
+## Writing posts
 
-[<img src="https://www.netlify.com/img/deploy/button.svg" alt="Deploy to Netlify" />](https://app.netlify.com/start/deploy?repository=https://github.com/gatsbyjs/gatsby-starter-minimal-ts)
+Add an `.mdx` file under `content/posts/`. Frontmatter:
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `title` | string | yes |
+| `slug` | string | no (defaults to the filename) |
+| `date` | `YYYY-MM-DD` | yes |
+| `updated` | `YYYY-MM-DD` | no |
+| `summary` | string | yes |
+| `tags` | string[] | yes |
+| `draft` | boolean | yes |
+| `featured` | boolean | no |
+
+Posts with `draft: true` are omitted from production listings, routes, and prerendered HTML. `/posts` links to every published post so the prerender crawler can emit each `/posts/<slug>` page.
+
+## Deploy
+
+Vercel serves the static files in `dist/client`. `vercel.json` sets the framework preset to Other, enables clean URLs, and caches `/assets/*` immutably.
+
+In the Vercel project settings, use Node.js 24.x and Framework Preset **Other**.
+
+## Site metadata
+
+- URL: `https://brandonherr.com`
+- Title: Brandon Herr
