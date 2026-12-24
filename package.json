@@ -5,7 +5,7 @@
   "description": "Personal site for Brandon Herr — https://brandonherr.com",
   "type": "module",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "rsbuild dev --port 3000",

@@ -15,7 +15,7 @@ The app stays on Rsbuild and React 19 so it can adopt Module Federation 2.0 late
 
 ## Requirements
 
-- Node.js 24.x
+- Node.js 26.15.1 (`26.x` on Vercel). Use `.nvmrc` or `.node-version` to select it locally.
 
 ## Develop
 
@@ -58,7 +58,7 @@ Posts with `draft: true` are omitted from production listings, routes, and prere
 
 Vercel serves the static files in `dist/client`. `vercel.json` sets the framework preset to Other, enables clean URLs, and caches `/assets/*` immutably.
 
-In the Vercel project settings, use Node.js 24.x and Framework Preset **Other**.
+In the Vercel project settings, use Node.js 26.x and Framework Preset **Other**.
 
 ## Site metadata
 
